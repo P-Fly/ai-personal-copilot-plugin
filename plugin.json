@@ -1,0 +1,6 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "ai-personal-copilot-plugin",
+  "version": "0.1.0",
+  "description": "Personal plugin for GitHub Copilot."
+}
