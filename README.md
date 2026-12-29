@@ -4,7 +4,7 @@ Personal plugins for AI coding assistants.
 
 ## Instructions
 
-Keep the original instructions as plain Markdown in [`instructions/`](./instructions/). File names must end in `.instructions.md`.
+Keep English instruction sources in [`instructions/`](./instructions/) as `*.instructions.md`.
 
 **How instructions are loaded depends on the environment.** You may need to configure them separately after installing the plugin. See the steps below for your environment.
 
@@ -13,6 +13,12 @@ Keep the original instructions as plain Markdown in [`instructions/`](./instruct
 Put each skill in [`skills/`](./skills/) as `<skill-name>/SKILL.md`.
 
 The frontmatter must include a `name` that matches the directory name and a `description` that explains what the skill does and when to use it. The plugin loads skills from this directory.
+
+## Documentation maintenance
+
+Maintain English and Simplified Chinese versions of this repository's plugin component Markdown, including entry files, usage guides, references, and development docs. Put each translation next to its English source: `guide.md` pairs with `guide.zh-CN.md`.
+
+Update the English source first, then sync the translation. Link to supporting docs in the same language. Only the English source is loaded as a component entry point; translations are for reference.
 
 ## Install in VS Code
 

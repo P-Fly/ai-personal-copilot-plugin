@@ -4,7 +4,7 @@
 
 ## Instructions
 
-在 [`instructions/`](./instructions/) 中以纯 Markdown 保存的原文。文件名必须以 `.instructions.md` 结尾。
+在 [`instructions/`](./instructions/) 中保存英文原文，文件名以 `.instructions.md` 结尾。
 
 **Instructions 的加载方式因环境而异。** 安装插件后可能还需单独配置，具体步骤见下文对应环境的说明。
 
@@ -13,6 +13,12 @@
 在 [`skills/`](./skills/) 下将每个 Skill 保存为 `<skill-name>/SKILL.md`。
 
 文件头必须包含 `name` 和 `description`：`name` 必须与目录名一致，`description` 说明 Skill 的用途和使用时机。插件会从此目录加载 Skill。
+
+## 文档维护
+
+本仓库维护的插件组件 Markdown 文档，包括入口文件、使用说明、参考资料和开发文档，均保留英文原文与简体中文译文。译文与原文放在同一目录，例如 `guide.md` 对应 `guide.zh-CN.md`。
+
+先更新英文原文，再同步中文译文。配套文档的链接指向同语言的版本。只有英文原文作为组件加载入口，译文仅供阅读。
 
 ## VS Code 安装
 
