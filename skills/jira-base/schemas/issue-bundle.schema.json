@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:jira-base:schema:issue-bundle:1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "dataset_id", "issue_key", "collected_at", "issue", "histories", "comments", "attachments", "failures"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "dataset_id": {"type": "string", "minLength": 1},
+    "issue_key": {"$ref": "urn:jira-base:schema:common:1.0#/$defs/path_identifier"},
+    "collected_at": {"$ref": "urn:jira-base:schema:common:1.0#/$defs/timestamp"},
+    "issue": {"$ref": "urn:jira-base:schema:common:1.0#/$defs/issue"},
+    "histories": {"type": "array", "items": {"$ref": "urn:jira-base:schema:common:1.0#/$defs/history"}},
+    "comments": {"type": "array", "items": {"$ref": "urn:jira-base:schema:common:1.0#/$defs/comment"}},
+    "attachments": {"type": "array", "items": {"$ref": "urn:jira-base:schema:common:1.0#/$defs/attachment"}},
+    "failures": {"type": "array", "items": {"$ref": "urn:jira-base:schema:common:1.0#/$defs/failure"}}
+  }
+}

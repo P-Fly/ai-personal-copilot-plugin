@@ -1,0 +1,11 @@
+{
+  "base_url": "",
+  "pat": "",
+  "output_root": ".out",
+  "request_timeout_seconds": 60,
+  "default_search_limit": 50,
+  "max_retries": 3,
+  "retry_backoff_seconds": 1,
+  "max_attachment_bytes": 104857600,
+  "max_total_attachment_bytes": 1073741824
+}

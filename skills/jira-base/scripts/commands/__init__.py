@@ -1,0 +1,1 @@
+"""Automatically discovered jira-base command modules."""

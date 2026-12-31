@@ -1,0 +1,12 @@
+[project]
+name = "jira-base"
+version = "0.1.0"
+description = "Collect Jira facts into local datasets."
+requires-python = ">=3.12"
+dependencies = [
+    "jsonschema>=4.18,<5",
+    "referencing>=0.28.4,<1",
+]
+
+[tool.uv]
+package = false

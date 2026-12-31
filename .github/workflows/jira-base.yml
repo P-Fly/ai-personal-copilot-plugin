@@ -1,0 +1,33 @@
+name: Jira Base tests
+
+on:
+  push:
+    paths:
+      - "skills/jira-base/**"
+      - ".github/workflows/jira-base.yml"
+  pull_request:
+    paths:
+      - "skills/jira-base/**"
+      - ".github/workflows/jira-base.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        working-directory: skills/jira-base
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v7
+        with:
+          version: "0.9.26"
+          python-version: "3.12"
+      - run: uv sync --locked
+      - run: uv run --locked python scripts/tests/run_all_tests.py

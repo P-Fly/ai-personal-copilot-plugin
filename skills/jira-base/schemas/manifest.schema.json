@@ -1,0 +1,136 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:jira-base:schema:manifest:1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "dataset_id", "created_at", "updated_at", "refreshed_at", "refresh_generation", "summary", "selection", "selection_result", "collection", "issues", "selection_failures"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "dataset_id": {"type": "string", "minLength": 1},
+    "created_at": {"$ref": "urn:jira-base:schema:common:1.0#/$defs/timestamp"},
+    "updated_at": {"$ref": "urn:jira-base:schema:common:1.0#/$defs/timestamp"},
+    "refreshed_at": {"$ref": "urn:jira-base:schema:common:1.0#/$defs/nullable_timestamp"},
+    "refresh_generation": {"type": "integer", "minimum": 0},
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["selected", "success", "partial", "failed", "not_found", "complete"],
+      "properties": {
+        "selected": {"type": "integer", "minimum": 0},
+        "success": {"type": "integer", "minimum": 0},
+        "partial": {"type": "integer", "minimum": 0},
+        "failed": {"type": "integer", "minimum": 0},
+        "not_found": {"type": "integer", "minimum": 0},
+        "complete": {"type": "boolean"}
+      }
+    },
+    "selection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["jql"],
+      "properties": {
+        "jql": {"type": "string", "pattern": "\\S"}
+      }
+    },
+    "selection_result": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["reported_total", "fetched_issue_count", "consistent"],
+      "properties": {
+        "reported_total": {"type": ["integer", "null"], "minimum": 0},
+        "fetched_issue_count": {"type": "integer", "minimum": 0},
+        "consistent": {"type": "boolean"}
+      }
+    },
+    "collection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["download_attachments", "page_size", "max_attachment_bytes", "max_total_attachment_bytes"],
+      "properties": {
+        "download_attachments": {"type": "boolean"},
+        "page_size": {"type": "integer", "minimum": 1},
+        "max_attachment_bytes": {"type": "integer", "minimum": 1},
+        "max_total_attachment_bytes": {"type": "integer", "minimum": 1}
+      }
+    },
+    "issues": {
+      "type": "object",
+      "propertyNames": {"$ref": "urn:jira-base:schema:common:1.0#/$defs/path_identifier"},
+      "additionalProperties": {"$ref": "#/$defs/issue_index_entry"}
+    },
+    "selection_failures": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/selection_failure"}
+    }
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"refresh_generation": {"const": 0}}, "required": ["refresh_generation"]},
+      "then": {"properties": {"refreshed_at": {"type": "null"}}},
+      "else": {"properties": {"refreshed_at": {"$ref": "urn:jira-base:schema:common:1.0#/$defs/timestamp"}}}
+    },
+    {
+      "if": {"properties": {"selection_result": {"properties": {"consistent": {"const": true}}, "required": ["consistent"]}}, "required": ["selection_result"]},
+      "then": {
+        "properties": {
+          "selection_result": {"properties": {"reported_total": {"type": "integer"}}},
+          "selection_failures": {"maxItems": 0}
+        }
+      },
+      "else": {
+        "properties": {
+          "summary": {"properties": {"complete": {"const": false}}},
+          "selection_failures": {"minItems": 1}
+        }
+      }
+    },
+    {
+      "if": {"properties": {"summary": {"properties": {"complete": {"const": true}}, "required": ["complete"]}}, "required": ["summary"]},
+      "then": {
+        "properties": {
+          "summary": {"properties": {"partial": {"const": 0}, "failed": {"const": 0}, "not_found": {"const": 0}}},
+          "selection_result": {"properties": {"consistent": {"const": true}}},
+          "selection_failures": {"maxItems": 0},
+          "issues": {
+            "additionalProperties": {
+              "allOf": [
+                {"$ref": "#/$defs/issue_index_entry"},
+                {"properties": {"status": {"const": "success"}}}
+              ]
+            }
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "issue_index_entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "path", "failures"],
+      "properties": {
+        "status": {"enum": ["success", "partial", "failed", "not_found"]},
+        "path": {"type": ["string", "null"], "pattern": "^(?!/)(?!.*\\.\\.)issues/[A-Za-z0-9][A-Za-z0-9._-]*\\.json$"},
+        "failures": {"type": "array", "items": {"$ref": "urn:jira-base:schema:common:1.0#/$defs/failure"}}
+      },
+      "allOf": [
+        {"if": {"properties": {"status": {"const": "success"}}, "required": ["status"]}, "then": {"properties": {"path": {"type": "string"}, "failures": {"maxItems": 0}}}},
+        {"if": {"properties": {"status": {"const": "partial"}}, "required": ["status"]}, "then": {"properties": {"path": {"type": "string"}, "failures": {"minItems": 1}}}},
+        {"if": {"properties": {"status": {"enum": ["failed", "not_found"]}}, "required": ["status"]}, "then": {"properties": {"path": {"type": "null"}, "failures": {"minItems": 1}}}}
+      ]
+    },
+    "selection_failure": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["scope", "operation", "message", "occurred_at"],
+      "properties": {
+        "scope": {"const": "selection"},
+        "operation": {"type": "string", "minLength": 1},
+        "message": {"type": "string", "minLength": 1, "maxLength": 4096, "pattern": "^[^\\r\\n]+$"},
+        "occurred_at": {"$ref": "urn:jira-base:schema:common:1.0#/$defs/timestamp"},
+        "http_status": {"type": ["integer", "null"], "minimum": 100, "maximum": 599},
+        "exception_type": {"type": ["string", "null"]}
+      }
+    }
+  }
+}
