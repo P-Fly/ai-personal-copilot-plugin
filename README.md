@@ -15,6 +15,7 @@ Put each skill in [`skills/`](./skills/) as `<skill-name>/SKILL.md`.
 The frontmatter must include a `name` that matches the directory name and a `description` that explains what the skill does and when to use it. The plugin loads skills from this directory.
 
 - [Jira Base](./skills/jira-base/SKILL.md) collects Jira facts into local datasets.
+- [Personal Skill Creator](./skills/personal-skill-creator/SKILL.md) turns a task description into a new Agent Skill with bilingual documentation and templates selected for the task.
 
 ## Documentation maintenance
 

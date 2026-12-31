@@ -15,6 +15,7 @@
 文件头必须包含 `name` 和 `description`：`name` 必须与目录名一致，`description` 说明 Skill 的用途和使用时机。插件会从此目录加载 Skill。
 
 - [Jira Base](./skills/jira-base/SKILL.zh-CN.md) 将 Jira 事实采集为本地数据集。
+- [Personal Skill Creator](./skills/personal-skill-creator/SKILL.zh-CN.md) 根据任务描述创建新的 Agent Skill，按需选用模板并生成双语文档。
 
 ## 文档维护
 

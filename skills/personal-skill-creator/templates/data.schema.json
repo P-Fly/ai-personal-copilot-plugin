@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Job summary",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "project", "finished", "failed"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "project": {"type": "string", "minLength": 1},
+    "finished": {"type": "integer", "minimum": 0},
+    "failed": {"type": "integer", "minimum": 0}
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "service_url": "",
+  "access_token": "",
+  "request_timeout_seconds": 30,
+  "output_root": ".out"
+}
